@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stripe-ap2"
+version = "0.1.0"
+description = "AP2 Protocol + Stripe Integration for Agent-to-Agent E-commerce"
+authors = [{name = "Your Name", email = "your.email@example.com"}]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "pydantic>=2.5.0",
+    "stripe>=7.0.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.25.0",
+    "AP2 @ git+https://github.com/google-agentic-commerce/AP2.git@main"
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=23.12.0",
+    "isort>=5.12.0"
+]
+nlp = [
+    "openai>=1.0.0",
+    "langchain>=0.1.0"
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
